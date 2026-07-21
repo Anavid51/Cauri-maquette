@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cauri — reçois tes paiements, où que tu sois</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --nuit:#16213E;
+    --nuit-2:#1F2E52;
+    --cauri:#FAF7F0;
+    --cauri-2:#F1EADA;
+    --or:#C9962C;
+    --or-fonce:#8C6314;
+    --terre:#B5533C;
+    --terre-fonce:#7A3623;
+    --encre:#1E1E1E;
+    --encre-douce:#5B5850;
+    --ligne:#E4DCC8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--nuit);
+    font-family:'Inter',sans-serif;
+    color:var(--encre);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:32px 16px 60px;
+  }
+  .intro{
+    max-width:420px;
+    text-align:center;
+    color:var(--cauri);
+    margin-bottom:24px;
+  }
+  .intro .eyebrow{
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--or);
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .intro h1{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:26px;
+    line-height:1.25;
+    margin-bottom:8px;
+  }
+  .intro p{
+    font-size:14px;
+    color:#C7CCE0;
+    line-height:1.5;
+  }
+  .switcher{
+    display:flex;
+    gap:6px;
+    background:var(--nuit-2);
+    padding:4px;
+    border-radius:999px;
+    margin-bottom:28px;
+  }
+  .switcher button{
+    border:none;
+    background:transparent;
+    color:#9AA3C4;
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    font-weight:600;
+    padding:8px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:.2s;
+  }
+  .switcher button.active{
+    background:var(--or);
+    color:var(--nuit);
+  }
+
+  .phone{
+    width:360px;
+    max-width:92vw;
+    background:var(--cauri);
+    border-radius:34px;
+    border:8px solid var(--nuit-2);
+    box-shadow:0 30px 60px rgba(0,0,0,.35);
+    overflow:hidden;
+    min-height:700px;
+    position:relative;
+  }
+  .screen{ display:none; flex-direction:column; min-height:700px; }
+  .screen.active{ display:flex; }
+
+  /* ---- Ecran 1 : onboarding ---- */
+  .ob-hero{
+    background:var(--nuit);
+    padding:36px 24px 28px;
+    position:relative;
+    overflow:hidden;
+  }
+  .shell-row{ display:flex; gap:10px; margin-bottom:22px; }
+  .shell{ width:22px; height:16px; }
+  .ob-hero h2{
+    font-family:'Fraunces',serif;
+    color:var(--cauri);
+    font-size:22px;
+    font-weight:500;
+    line-height:1.3;
+    margin-bottom:10px;
+  }
+  .ob-hero p{
+    color:#C7CCE0;
+    font-size:13px;
+    line-height:1.55;
+  }
+  .ob-body{ padding:24px; flex:1; display:flex; flex-direction:column; gap:14px; }
+  .ob-label{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--encre-douce);
+    font-weight:600;
+    margin-bottom:2px;
+  }
+  .choice-card{
+    border:1.5px solid var(--ligne);
+    border-radius:16px;
+    padding:16px;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    cursor:pointer;
+    transition:.15s;
+    background:#fff;
+  }
+  .choice-card.selected{
+    border-color:var(--or);
+    background:#FFF9EC;
+  }
+  .choice-card .icon{
+    width:38px; height:38px;
+    border-radius:10px;
+    background:var(--cauri-2);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    font-family:'Fraunces',serif;
+    font-size:17px;
+    color:var(--or-fonce);
+  }
+  .choice-card h3{ font-size:14px; font-weight:600; margin-bottom:3px; }
+  .choice-card p{ font-size:12px; color:var(--encre-douce); line-height:1.4; }
+  .cta{
+    margin-top:auto;
+    background:var(--nuit);
+    color:var(--cauri);
+    border:none;
+    padding:15px;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:600;
+    font-family:'Inter',sans-serif;
+    cursor:pointer;
+  }
+  .fine{ font-size:11px; color:var(--encre-douce); text-align:center; margin-top:10px; line-height:1.5; }
+
+  /* ---- Ecran 2 : dashboard ---- */
+  .dash-top{
+    background:var(--nuit);
+    padding:24px 22px 46px;
+    position:relative;
+  }
+  .dash-top .row1{ display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; }
+  .avatar{
+    width:34px; height:34px; border-radius:50%;
+    background:var(--or); color:var(--nuit);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:600; font-size:13px; font-family:'Fraunces',serif;
+  }
+  .badge-tuteur{
+    font-size:10px; color:#C7CCE0; background:rgba(255,255,255,.08);
+    padding:4px 9px; border-radius:999px; font-weight:600;
+  }
+  .balance-label{ font-size:12px; color:#9AA3C4; margin-bottom:6px; }
+  .balance{ display:flex; align-items:baseline; gap:6px; }
+  .balance .num{ font-family:'Fraunces',serif; font-size:36px; color:var(--cauri); font-weight:500; }
+  .balance .cur{ font-size:14px; color:#9AA3C4; font-weight:500; }
+  .balance-sub{ font-size:12px; color:var(--or); margin-top:6px; }
+
+  .dash-card{
+    background:var(--cauri);
+    border-radius:20px 20px 0 0;
+    margin-top:-24px;
+    padding:22px 20px 20px;
+    flex:1;
+    display:flex; flex-direction:column; gap:18px;
+  }
+  .actions-row{ display:flex; gap:10px; }
+  .action-btn{
+    flex:1; border:none; background:#fff; border:1px solid var(--ligne);
+    border-radius:14px; padding:13px 8px; text-align:center; cursor:pointer;
+  }
+  .action-btn .ic{ font-size:16px; margin-bottom:4px; display:block; }
+  .action-btn span{ font-size:11.5px; font-weight:600; color:var(--encre); }
+  .action-btn.primary{ background:var(--or); border-color:var(--or); }
+  .action-btn.primary span{ color:var(--nuit); }
+
+  .section-title{ font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--encre-douce); margin-bottom:2px; }
+
+  .tx{
+    display:flex; align-items:center; gap:12px;
+    padding:11px 0; border-bottom:1px solid var(--ligne);
+  }
+  .tx:last-child{ border-bottom:none; }
+  .tx .shell-ic{ width:26px; height:20px; flex-shrink:0; }
+  .tx .meta{ flex:1; }
+  .tx .meta .who{ font-size:13px; font-weight:600; }
+  .tx .meta .when{ font-size:11px; color:var(--encre-douce); }
+  .tx .amt{ font-size:13px; font-weight:600; }
+  .tx .amt.in{ color:#3E7A4F; }
+  .tx .amt.out{ color:var(--terre-fonce); }
+
+  /* ---- Ecran 3 : retrait ---- */
+  .ret-header{ padding:20px 22px 10px; display:flex; align-items:center; gap:12px; }
+  .back{ width:30px; height:30px; border-radius:50%; background:var(--cauri-2); display:flex; align-items:center; justify-content:center; font-size:14px; cursor:pointer; }
+  .ret-header h2{ font-family:'Fraunces',serif; font-size:17px; font-weight:500; }
+  .ret-body{ padding:6px 22px 22px; flex:1; display:flex; flex-direction:column; gap:16px; }
+  .amount-field{
+    background:var(--cauri-2); border-radius:16px; padding:20px; text-align:center;
+  }
+  .amount-field .lbl{ font-size:11px; color:var(--encre-douce); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px; }
+  .amount-field .val{ font-family:'Fraunces',serif; font-size:32px; font-weight:500; }
+  .amount-field .avail{ font-size:11.5px; color:var(--or-fonce); margin-top:6px; }
+  .operators{ display:flex; gap:10px; }
+  .op{
+    flex:1; border:1.5px solid var(--ligne); border-radius:14px; padding:14px 8px; text-align:center; cursor:pointer; background:#fff;
+  }
+  .op.selected{ border-color:var(--or); background:#FFF9EC; }
+  .op .dot{ width:22px; height:22px; border-radius:6px; margin:0 auto 6px; }
+  .op span{ font-size:12px; font-weight:600; }
+  .info-box{
+    background:#FBF3E4; border:1px solid #EBD9AE; border-radius:12px; padding:12px 14px;
+    font-size:11.5px; color:var(--or-fonce); line-height:1.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <div class="eyebrow">Concept — application Cauri</div>
+  <h1>Le pont entre ton travail à l'international et ton compte mobile money</h1>
+  <p>Maquette cliquable des trois écrans clés du parcours.</p>
+</div>
+
+<div class="switcher">
+  <button class="active" data-screen="s1">1. Inscription</button>
+  <button data-screen="s2">2. Tableau de bord</button>
+  <button data-screen="s3">3. Retrait</button>
+</div>
+
+<div class="phone">
+
+  <div class="screen active" id="s1">
+    <div class="ob-hero">
+      <div class="shell-row">
+        <svg class="shell" viewBox="0 0 24 18"><path d="M12 1c6 0 10 5.5 10 9.5S17 17 12 17 2 14.5 2 10.5 6 1 12 1z" fill="none" stroke="#C9962C" stroke-width="1.3"/><line x1="12" y1="2" x2="12" y2="16" stroke="#C9962C" stroke-width="1"/></svg>
+        <svg class="shell" viewBox="0 0 24 18" style="opacity:.5"><path d="M12 1c6 0 10 5.5 10 9.5S17 17 12 17 2 14.5 2 10.5 6 1 12 1z" fill="none" stroke="#C9962C" stroke-width="1.3"/><line x1="12" y1="2" x2="12" y2="16" stroke="#C9962C" stroke-width="1"/></svg>
+        <svg class="shell" viewBox="0 0 24 18" style="opacity:.25"><path d="M12 1c6 0 10 5.5 10 9.5S17 17 12 17 2 14.5 2 10.5 6 1 12 1z" fill="none" stroke="#C9962C" stroke-width="1.3"/><line x1="12" y1="2" x2="12" y2="16" stroke="#C9962C" stroke-width="1"/></svg>
+      </div>
+      <h2>Reçois l'argent de tes clients, même sans carte bancaire.</h2>
+      <p>Freelance, dev, créateur — encaisse tes paiements internationaux et retire en Mobile Money.</p>
+    </div>
+    <div class="ob-body">
+      <div class="ob-label">Qui utilisera ce compte ?</div>
+
+      <div class="choice-card selected" onclick="selectChoice(this)">
+        <div class="icon">18+</div>
+        <div>
+          <h3>J'ai 18 ans ou plus</h3>
+          <p>Je crée mon compte seul avec ma pièce d'identité.</p>
+        </div>
+      </div>
+
+      <div class="choice-card" onclick="selectChoice(this)">
+        <div class="icon">–18</div>
+        <div>
+          <h3>J'ai moins de 18 ans</h3>
+          <p>Un parent ou tuteur valide le compte et garde un œil sur les mouvements.</p>
+        </div>
+      </div>
+
+      <button class="cta" onclick="goTo('s2')">Continuer</button>
+      <p class="fine">En dessous de 18 ans, l'identité du tuteur est vérifiée avant toute activation.</p>
+    </div>
+  </div>
+
+  <div class="screen" id="s2">
+    <div class="dash-top">
+      <div class="row1">
+        <div class="avatar">AD</div>
+        <div class="badge-tuteur">Compte lié — tuteur actif</div>
+      </div>
+      <div class="balance-label">Solde disponible</div>
+      <div class="balance">
+        <span class="num">184 500</span>
+        <span class="cur">FCFA</span>
+      </div>
+      <div class="balance-sub">+ 65 USD en attente de conversion</div>
+    </div>
+
+    <div class="dash-card">
+      <div class="actions-row">
+        <button class="action-btn primary" onclick="goTo('s3')">
+          <span class="ic">↙</span>
+          <span>Retirer</span>
+        </button>
+        <button class="action-btn">
+          <span class="ic">＋</span>
+          <span>Compte de réception</span>
+        </button>
+        <button class="action-btn">
+          <span class="ic">⇄</span>
+          <span>Historique</span>
+        </button>
+      </div>
+
+      <div>
+        <div class="section-title">Derniers mouvements</div>
+        <div class="tx">
+          <svg class="shell-ic" viewBox="0 0 24 18"><path d="M12 1c6 0 10 5.5 10 9.5S17 17 12 17 2 14.5 2 10.5 6 1 12 1z" fill="#EAF3DE" stroke="#639922" stroke-width="1.2"/></svg>
+          <div class="meta"><div class="who">Paiement Upwork</div><div class="when">Hier · client US</div></div>
+          <div class="amt in">+ 42 000</div>
+        </div>
+        <div class="tx">
+          <svg class="shell-ic" viewBox="0 0 24 18"><path d="M12 1c6 0 10 5.5 10 9.5S17 17 12 17 2 14.5 2 10.5 6 1 12 1z" fill="#FAECE7" stroke="#D85A30" stroke-width="1.2"/></svg>
+          <div class="meta"><div class="who">Retrait MTN MoMo</div><div class="when">3 juil.</div></div>
+          <div class="amt out">− 25 000</div>
+        </div>
+        <div class="tx">
+          <svg class="shell-ic" viewBox="0 0 24 18"><path d="M12 1c6 0 10 5.5 10 9.5S17 17 12 17 2 14.5 2 10.5 6 1 12 1z" fill="#EAF3DE" stroke="#639922" stroke-width="1.2"/></svg>
+          <div class="meta"><div class="who">Paiement Fiverr</div><div class="when">28 juin · client FR</div></div>
+          <div class="amt in">+ 30 800</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="s3">
+    <div class="ret-header">
+      <div class="back" onclick="goTo('s2')">←</div>
+      <h2>Retirer vers Mobile Money</h2>
+    </div>
+    <div class="ret-body">
+      <div class="amount-field">
+        <div class="lbl">Montant à retirer</div>
+        <div class="val">50 000 FCFA</div>
+        <div class="avail">Disponible : 184 500 FCFA</div>
+      </div>
+
+      <div class="ob-label" style="margin-bottom:-6px;">Choisir l'opérateur</div>
+      <div class="operators">
+        <div class="op selected" onclick="selectChoice(this)">
+          <div class="dot" style="background:#F5C518;"></div>
+          <span>MTN MoMo</span>
+        </div>
+        <div class="op" onclick="selectChoice(this)">
+          <div class="dot" style="background:#E4772D;"></div>
+          <span>Moov Money</span>
+        </div>
+      </div>
+
+      <div class="info-box">
+        Le retrait arrive sur le numéro enregistré du tuteur. Le jeune peut demander un retrait, la validation finale reste du côté du tuteur.
+      </div>
+
+      <button class="cta" style="margin-top:0;">Confirmer le retrait</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function goTo(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.switcher button').forEach(b=>b.classList.toggle('active', b.dataset.screen===id));
+  }
+  document.querySelectorAll('.switcher button').forEach(b=>{
+    b.addEventListener('click', ()=>goTo(b.dataset.screen));
+  });
+  function selectChoice(el){
+    el.parentElement.querySelectorAll('.choice-card, .op').forEach(c=>c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+</script>
+
+</body>
+</html>
